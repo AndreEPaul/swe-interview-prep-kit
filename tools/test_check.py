@@ -582,6 +582,14 @@ class HistoryTests(unittest.TestCase):
             with self.assertRaisesRegex(check.HistoryError, "cannot run git"):
                 check.scan_history(self.root, "HEAD")
 
+    def test_dependabot_sign_off_passes_and_other_github_addresses_do_not(self) -> None:
+        self.commit("Bump an action\n\nSigned-off-by: dependabot[bot] <support@github.com>\n")
+        self.assertEqual(self.scan(), [])
+        self.commit("Bump an action\n\nSigned-off-by: Alice <alice@" "github.com>\n")
+        problems = self.scan()
+        self.assertEqual(len(problems), 1, problems)
+        self.assertHas(problems, "(commit message):3: email address")
+
     def test_main_history_output_and_exit_codes(self) -> None:
         self.commit("One", {"guides/a.md": "# Guide\n"})
         self.assertEqual(self.run_main("--history", "HEAD"), (0, "OK: 1 commit checked (no deny-list supplied)\n"))

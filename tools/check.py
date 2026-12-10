@@ -78,7 +78,8 @@ EXTERNAL = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 
 EMAIL = re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})")
 ALLOWED_EMAIL_DOMAINS = {"example.com", "example.org", "example.net", "users.noreply.github.com"}
-ALLOWED_EMAIL_ADDRESSES = {"git@github.com", "noreply@github.com", "noreply@anthropic.com"}
+# Service addresses, not people. Dependabot ends every commit message with "Signed-off-by: dependabot[bot] <support@github.com>".
+ALLOWED_EMAIL_ADDRESSES = {"git@github.com", "noreply@github.com", "support@github.com", "noreply@anthropic.com"}
 GENERIC_HOME_NAMES = {"you", "your-name", "yourname", "name", "user", "username", "me", "someone", "example", "runner"}
 HOME_PATH = re.compile(  # POSIX names are case-sensitive on purpose, so API routes such as /users/42 pass
     r"(?<![\w.~-])(?:/Users/|/home/)([A-Za-z0-9._-]+)(?![A-Za-z0-9._-])"
